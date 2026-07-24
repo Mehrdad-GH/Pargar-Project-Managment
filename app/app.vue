@@ -1,5 +1,5 @@
 <template>
-  <div>
-سلام دنیا!!
-  </div>
+  <NuxtLayout>
+    <NuxtPage />
+  </NuxtLayout>
 </template>

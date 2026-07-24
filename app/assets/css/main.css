@@ -1,5 +1,38 @@
 @import "tailwindcss";
 
+@theme {
+  --color-bg: #09090B;
+  --color-surface: #111113;
+  --color-surface-hover: #17171A;
+  --color-border: #27272A;
+  --color-border-strong: #3F3F46;
+  --color-primary: #4F46E5;
+  --color-primary-hover: #6366F1;
+  --color-text-primary: #FAFAFA;
+  --color-text-secondary: #A1A1AA;
+  --color-text-muted: #71717A;
+  --color-success: #22C55E;
+  --color-warning: #EAB308;
+  --color-danger: #EF4444;
+
+  --color-background: var(--color-bg);
+  --color-foreground: var(--color-text-primary);
+  --color-card: var(--color-surface);
+  --color-card-foreground: var(--color-text-primary);
+  --color-popover: var(--color-surface);
+  --color-popover-foreground: var(--color-text-primary);
+  --color-primary-foreground: #FFFFFF;
+  --color-secondary: var(--color-surface-hover);
+  --color-secondary-foreground: var(--color-text-primary);
+  --color-muted: var(--color-surface-hover);
+  --color-muted-foreground: var(--color-text-muted);
+  --color-accent: var(--color-surface-hover);
+  --color-accent-foreground: var(--color-text-primary);
+  --color-destructive: var(--color-danger);
+  --color-input: var(--color-border);
+  --color-ring: var(--color-primary);
+}
+
 /* Root CSS Custom Properties (Color Tokens) */
 :root {
   /* Background Colors */

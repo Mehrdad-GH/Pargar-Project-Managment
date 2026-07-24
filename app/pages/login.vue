@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen flex items-center justify-center bg-bg p-4">
+  <div class="flex min-h-screen items-center justify-center p-4">
     <UiCard class="w-full max-w-md">
       <UiCardHeader>
         <UiCardTitle class="text-center text-2xl">ورود به پرگار</UiCardTitle>
@@ -35,8 +35,8 @@
           
           <p v-if="loginError" class="text-sm text-danger text-center">{{ loginError }}</p>
           
-          <UiButton type="submit" class="w-full" :loading="loading">
-            ورود
+          <UiButton type="submit" class="w-full" :disabled="loading">
+            {{ loading ? 'در حال ورود...' : 'ورود' }}
           </UiButton>
         </form>
       </UiCardContent>
@@ -50,7 +50,7 @@ import { toTypedSchema } from '@vee-validate/zod'
 import { z } from 'zod'
 
 definePageMeta({
-  layout: false
+  layout: 'auth',
 })
 
 const { login } = useAuthUser()
