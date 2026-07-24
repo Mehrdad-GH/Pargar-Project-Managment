@@ -1,6 +1,7 @@
 import 'dotenv/config'
 import { PrismaLibSql } from '@prisma/adapter-libsql'
 import { PrismaClient, TaskStatus, ProjectRole } from '../app/generated/prisma/client'
+import { hashUserPassword  } from '../server/utils/password'
 
 const adapter = new PrismaLibSql({ url: process.env.DATABASE_URL ?? 'file:./dev.db' })
 const prisma = new PrismaClient({ adapter })
@@ -14,12 +15,15 @@ async function main() {
   await prisma.project.deleteMany()
   await prisma.user.deleteMany()
 
+  // Hash password for all users
+  const hashedPassword = await hashUserPassword('password123')
+  
   // Create sample users
   const user1 = await prisma.user.create({
     data: {
       name: 'علی محمدی',
       email: 'ali@example.com',
-      passwordHash: '$2b$10$placeholderHashForDev123456',
+      passwordHash: hashedPassword,
       avatarUrl: null,
     },
   })
@@ -28,7 +32,7 @@ async function main() {
     data: {
       name: 'سارا احمدی',
       email: 'sarah@example.com',
-      passwordHash: '$2b$10$placeholderHashForDev123456',
+      passwordHash: hashedPassword,
       avatarUrl: 'https://api.dicebear.com/7.x/avataaars/svg?seed=sarah',
     },
   })
@@ -37,7 +41,7 @@ async function main() {
     data: {
       name: 'محمد حسینی',
       email: 'mohammad@example.com',
-      passwordHash: '$2b$10$placeholderHashForDev123456',
+      passwordHash: hashedPassword,
       avatarUrl: null,
     },
   })
