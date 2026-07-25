@@ -100,6 +100,12 @@ async function main() {
 
   console.log('✅ Created project memberships')
 
+  const inThreeDays = new Date()
+  inThreeDays.setDate(inThreeDays.getDate() + 3)
+
+  const inFiveDays = new Date()
+  inFiveDays.setDate(inFiveDays.getDate() + 5)
+
   // Create sample tasks for Project 1
   await prisma.task.create({
     data: {
@@ -149,6 +155,7 @@ async function main() {
       status: TaskStatus.IN_PROGRESS,
       projectId: project2.id,
       assigneeId: user3.id,
+      dueDate: inFiveDays,
     },
   })
 
@@ -169,6 +176,7 @@ async function main() {
       status: TaskStatus.TODO,
       projectId: project2.id,
       assigneeId: user1.id,
+      dueDate: inThreeDays,
     },
   })
 
