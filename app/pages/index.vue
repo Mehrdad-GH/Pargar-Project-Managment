@@ -1,11 +1,10 @@
 <template>
   <div class="space-y-6">
-    <div
+    <CommonErrorState
       v-if="isError"
-      class="rounded-lg border border-danger/30 bg-surface p-4 text-sm text-danger"
-    >
-      {{ error?.message ?? 'خطا در دریافت اطلاعات داشبورد' }}
-    </div>
+      :message="getErrorMessage(error, 'خطا در دریافت اطلاعات داشبورد')"
+      @retry="refetch()"
+    />
 
     <template v-else>
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -53,12 +52,11 @@
             <UiSkeleton v-for="i in 5" :key="i" class="h-12 w-full" />
           </div>
 
-          <p
+          <CommonEmptyState
             v-else-if="!recentTasks.length"
-            class="text-sm text-text-muted"
-          >
-            تسکی به شما اختصاص داده نشده است
-          </p>
+            title="تسکی به شما اختصاص داده نشده است"
+            description="تسک‌های اختصاص‌یافته به شما در این بخش نمایش داده می‌شوند."
+          />
 
           <ul v-else class="divide-y divide-border">
             <li
@@ -87,12 +85,13 @@
 
 <script setup lang="ts">
 import { TASK_STATUS_LABELS } from '~/composables/useDashboardSummary'
+import { getErrorMessage } from '~/utils/errors'
 
 definePageMeta({
   title: 'داشبورد',
 })
 
-const { data, isLoading, isError, error } = useDashboardSummary()
+const { data, isLoading, isError, error, refetch } = useDashboardSummary()
 const emptyStatusBreakdown = { TODO: 0, IN_PROGRESS: 0, DONE: 0 }
 
 const widgets = computed(() => [

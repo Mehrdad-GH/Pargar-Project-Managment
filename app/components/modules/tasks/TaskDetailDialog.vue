@@ -84,6 +84,7 @@ import { useField, useForm } from 'vee-validate'
 import { z } from 'zod'
 import type { ProjectMember } from '~/composables/useProjectDetails'
 import type { Task } from '~/composables/useTasks'
+import { getErrorMessage } from '~/utils/errors'
 
 const UNASSIGNED = '__unassigned__'
 const props = defineProps<{
@@ -98,6 +99,7 @@ const emit = defineEmits<{
 
 const { updateTask, deleteTask } = useTasks(toRef(props, 'projectId'))
 const formError = ref('')
+const { success } = useToast()
 const isBusy = computed(() => updateTask.isPending.value || deleteTask.isPending.value)
 
 const formSchema = toTypedSchema(z.object({
@@ -152,6 +154,7 @@ const submitTask = handleSubmit(async (values) => {
       },
     })
     emit('update:open', false)
+    success('تسک با موفقیت ویرایش شد')
   } catch (error: unknown) {
     formError.value = getErrorMessage(error, 'خطا در ذخیره تسک')
   }
@@ -164,6 +167,7 @@ async function removeTask() {
   try {
     await deleteTask.mutateAsync(props.task.id)
     emit('update:open', false)
+    success('تسک با موفقیت حذف شد')
   } catch (error: unknown) {
     formError.value = getErrorMessage(error, 'خطا در حذف تسک')
   }
@@ -173,11 +177,4 @@ function handleOpenChange(open: boolean) {
   if (!isBusy.value) emit('update:open', open)
 }
 
-function getErrorMessage(error: unknown, fallback: string) {
-  if (error && typeof error === 'object' && 'data' in error) {
-    const data = (error as { data?: { message?: string } }).data
-    if (data?.message) return data.message
-  }
-  return error instanceof Error ? error.message : fallback
-}
 </script>

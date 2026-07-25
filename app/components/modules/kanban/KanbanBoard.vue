@@ -36,16 +36,23 @@
       <UiSkeleton v-for="index in 3" :key="index" class="h-[28rem] w-full" />
     </div>
 
-    <div v-else-if="tasksQuery.isError.value" class="rounded-lg border border-danger/30 bg-surface p-4 text-sm text-danger">
-      {{ getErrorMessage(tasksQuery.error.value, 'خطا در دریافت تسک‌ها') }}
-    </div>
+    <CommonErrorState
+      v-else-if="tasksQuery.isError.value"
+      :message="getErrorMessage(tasksQuery.error.value, 'خطا در دریافت تسک‌ها')"
+      @retry="tasksQuery.refetch()"
+    />
 
     <template v-else>
       <p v-if="mutationError" class="rounded-lg border border-danger/30 bg-surface p-3 text-sm text-danger">
         {{ mutationError }}
       </p>
 
-      <div class="grid items-start gap-4 overflow-x-auto pb-2 lg:grid-cols-3">
+      <CommonEmptyState
+        v-if="!visibleTasks.length"
+        title="این پروژه تسکی ندارد"
+        :description="onlyMine ? 'تسکی به شما اختصاص داده نشده است.' : 'تسک‌های این پروژه در اینجا نمایش داده می‌شوند.'"
+      />
+      <div v-else class="grid items-start gap-4 overflow-x-auto pb-2 lg:grid-cols-3">
         <KanbanColumn
           v-for="column in columns"
           :key="column.status"
@@ -76,6 +83,7 @@ import type { TaskStatus } from '~~/shared/schemas/task.schema'
 import { filterTasksByAssignee } from '~/utils/taskFilters'
 import TaskDetailDialog from '../tasks/TaskDetailDialog.vue'
 import KanbanColumn from './KanbanColumn.vue'
+import { getErrorMessage } from '~/utils/errors'
 
 const props = defineProps<{ projectId: string }>()
 const { tasksQuery, updateTask } = useTasks(toRef(props, 'projectId'))
@@ -86,6 +94,7 @@ const onlyMine = ref(false)
 const selectedTaskId = ref<string | null>(null)
 const detailDialogOpen = ref(false)
 const isDragging = ref(false)
+const { success } = useToast()
 const selectedTask = computed(() => tasksQuery.data.value?.tasks.find(task => task.id === selectedTaskId.value) ?? null)
 const visibleTasks = computed(() => filterTasksByAssignee(
   tasksQuery.data.value?.tasks ?? [],
@@ -126,6 +135,7 @@ async function handleTaskDropped(task: Task, status: TaskStatus) {
 
   try {
     await updateTask.mutateAsync({ id: task.id, payload: { status } })
+    success('وضعیت تسک با موفقیت تغییر کرد')
   } catch (error: unknown) {
     task.status = previousStatus
     syncColumns(visibleTasks.value)
@@ -139,11 +149,4 @@ function openTaskDetails(task: Task) {
   detailDialogOpen.value = true
 }
 
-function getErrorMessage(error: unknown, fallback: string) {
-  if (error && typeof error === 'object' && 'data' in error) {
-    const data = (error as { data?: { message?: string } }).data
-    if (data?.message) return data.message
-  }
-  return error instanceof Error ? error.message : fallback
-}
 </script>

@@ -10,9 +10,11 @@
       <UiSkeleton class="h-72 w-full" />
     </div>
 
-    <div v-else-if="projectQuery.isError.value" class="rounded-lg border border-danger/30 bg-surface p-4 text-sm text-danger">
-      {{ getErrorMessage(projectQuery.error.value, 'خطا در دریافت اطلاعات پروژه') }}
-    </div>
+    <CommonErrorState
+      v-else-if="projectQuery.isError.value"
+      :message="getErrorMessage(projectQuery.error.value, 'خطا در دریافت اطلاعات پروژه')"
+      @retry="projectQuery.refetch()"
+    />
 
     <template v-else-if="project">
       <UiCard>
@@ -46,9 +48,7 @@
           </UiButton>
         </UiCardHeader>
         <UiCardContent>
-          <div v-if="!project.members.length" class="py-8 text-center text-sm text-text-muted">
-            هنوز عضوی به این پروژه اضافه نشده است.
-          </div>
+          <CommonEmptyState v-if="!project.members.length" title="هنوز عضوی به این پروژه اضافه نشده است" description="اعضای پروژه برای همکاری اینجا نمایش داده می‌شوند." />
           <ul v-else class="divide-y divide-border">
             <li v-for="member in project.members" :key="member.userId" class="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
               <UiAvatar class="size-10">
@@ -113,6 +113,7 @@ import { useField, useForm } from 'vee-validate'
 import { z } from 'zod'
 import KanbanBoard from '~/components/modules/kanban/KanbanBoard.vue'
 import type { ProjectMember } from '~/composables/useProjectDetails'
+import { getErrorMessage } from '~/utils/errors'
 
 definePageMeta({ title: 'جزئیات پروژه' })
 
@@ -123,6 +124,7 @@ const project = computed(() => projectQuery.data.value?.project)
 const dialogOpen = ref(false)
 const dialogError = ref('')
 const memberError = ref('')
+const { success } = useToast()
 
 const { handleSubmit, errors, resetForm } = useForm({
   validationSchema: toTypedSchema(z.object({
@@ -147,6 +149,7 @@ const submitMember = handleSubmit(async (values) => {
   try {
     await addMember.mutateAsync(values.email)
     dialogOpen.value = false
+    success('عضو با موفقیت به پروژه اضافه شد')
   } catch (error: unknown) {
     dialogError.value = getErrorMessage(error, 'خطا در افزودن عضو')
   }
@@ -157,6 +160,7 @@ async function confirmRemoveMember(member: ProjectMember) {
   memberError.value = ''
   try {
     await removeMember.mutateAsync(member.userId)
+    success('عضو با موفقیت حذف شد')
   } catch (error: unknown) {
     memberError.value = getErrorMessage(error, 'خطا در حذف عضو')
   }
@@ -166,11 +170,4 @@ function getInitials(name: string) {
   return name.split(' ').map(part => part[0]).slice(0, 2).join('') || '?'
 }
 
-function getErrorMessage(error: unknown, fallback: string) {
-  if (error && typeof error === 'object' && 'data' in error) {
-    const data = (error as { data?: { message?: string } }).data
-    if (data?.message) return data.message
-  }
-  return error instanceof Error ? error.message : fallback
-}
 </script>

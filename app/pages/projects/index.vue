@@ -15,18 +15,20 @@
       <UiSkeleton v-for="index in 6" :key="index" class="h-44 w-full" />
     </div>
 
-    <div v-else-if="projectsQuery.isError.value" class="rounded-lg border border-danger/30 bg-surface p-4 text-sm text-danger">
-      {{ getErrorMessage(projectsQuery.error.value, 'خطا در دریافت پروژه‌ها') }}
-    </div>
+    <CommonErrorState
+      v-else-if="projectsQuery.isError.value"
+      :message="getErrorMessage(projectsQuery.error.value, 'خطا در دریافت پروژه‌ها')"
+      @retry="projectsQuery.refetch()"
+    />
 
-    <UiCard v-else-if="!projects.length" class="border-dashed">
-      <UiCardContent class="flex flex-col items-center py-12 text-center">
-        <FolderKanban class="mb-4 size-10 text-text-muted" />
-        <UiCardTitle class="text-lg">هنوز پروژه‌ای ندارید</UiCardTitle>
-        <UiCardDescription class="mt-2">اولین پروژه خود را بسازید و کار را شروع کنید.</UiCardDescription>
-        <UiButton class="mt-5" @click="openCreateDialog">پروژه جدید</UiButton>
-      </UiCardContent>
-    </UiCard>
+    <CommonEmptyState
+      v-else-if="!projects.length"
+      title="هنوز پروژه‌ای ندارید"
+      description="اولین پروژه خود را بسازید و کار را شروع کنید."
+    >
+      <template #icon><FolderKanban class="size-6" /></template>
+      <template #action><UiButton @click="openCreateDialog">پروژه جدید</UiButton></template>
+    </CommonEmptyState>
 
     <div v-else class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
       <UiCard v-for="project in projects" :key="project.id" class="transition-fast hover:border-primary/40">
@@ -124,6 +126,7 @@ import { EllipsisVertical, FolderKanban, Pencil, Plus, Trash2 } from '@lucide/vu
 import { useField, useForm } from 'vee-validate'
 import { z } from 'zod'
 import type { Project } from '~/composables/useProjects'
+import { getErrorMessage } from '~/utils/errors'
 
 definePageMeta({ title: 'پروژه‌ها' })
 
@@ -133,6 +136,7 @@ const dialogOpen = ref(false)
 const editingProject = ref<Project | null>(null)
 const formError = ref('')
 const deleteError = ref('')
+const { success } = useToast()
 
 const projectSchema = toTypedSchema(z.object({
   name: z.string().trim().min(1, 'نام پروژه الزامی است').max(100, 'نام پروژه نمی‌تواند بیشتر از ۱۰۰ کاراکتر باشد'),
@@ -181,6 +185,7 @@ const submitProject = handleSubmit(async (values) => {
       await createProject.mutateAsync(payload)
     }
     dialogOpen.value = false
+    success(editingProject.value ? 'پروژه با موفقیت ویرایش شد' : 'پروژه با موفقیت ایجاد شد')
   } catch (error: unknown) {
     formError.value = getErrorMessage(error, 'خطا در ذخیره پروژه')
   }
@@ -191,16 +196,10 @@ async function confirmDelete(project: Project) {
   deleteError.value = ''
   try {
     await deleteProject.mutateAsync(project.id)
+    success('پروژه با موفقیت حذف شد')
   } catch (error: unknown) {
     deleteError.value = getErrorMessage(error, 'خطا در حذف پروژه')
   }
 }
 
-function getErrorMessage(error: unknown, fallback: string) {
-  if (error && typeof error === 'object' && 'data' in error) {
-    const data = (error as { data?: { message?: string } }).data
-    if (data?.message) return data.message
-  }
-  return error instanceof Error ? error.message : fallback
-}
 </script>
