@@ -27,6 +27,23 @@
         </UiCard>
       </div>
 
+      <div class="grid grid-cols-1 gap-4 xl:grid-cols-2">
+        <UiCard>
+          <UiCardHeader><UiCardTitle class="text-text-primary">وضعیت تسک‌های شما</UiCardTitle></UiCardHeader>
+          <UiCardContent>
+            <UiSkeleton v-if="isLoading" class="h-72 w-full" />
+            <DashboardDonutChart v-else :breakdown="data?.taskStatusBreakdown ?? emptyStatusBreakdown" />
+          </UiCardContent>
+        </UiCard>
+        <UiCard>
+          <UiCardHeader><UiCardTitle class="text-text-primary">روند تکمیل در ۷ روز اخیر</UiCardTitle></UiCardHeader>
+          <UiCardContent>
+            <UiSkeleton v-if="isLoading" class="h-72 w-full" />
+            <DashboardLineChart v-else :trend="data?.completionTrend ?? []" />
+          </UiCardContent>
+        </UiCard>
+      </div>
+
       <UiCard>
         <UiCardHeader>
           <UiCardTitle class="text-text-primary">تسک‌های اخیر شما</UiCardTitle>
@@ -76,6 +93,7 @@ definePageMeta({
 })
 
 const { data, isLoading, isError, error } = useDashboardSummary()
+const emptyStatusBreakdown = { TODO: 0, IN_PROGRESS: 0, DONE: 0 }
 
 const widgets = computed(() => [
   {

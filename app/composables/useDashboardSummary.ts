@@ -19,13 +19,12 @@ export interface DashboardSummaryResponse {
     doneTasks: number
     upcomingDeadlines: number
   }
+  taskStatusBreakdown: Record<TaskStatus, number>
+  completionTrend: Array<{ date: string, completed: number }>
   recentTasks: DashboardRecentTask[]
 }
 
-export const TASK_STATUS_LABELS: Record<
-  TaskStatus,
-  { label: string, variant: 'default' | 'secondary' | 'outline' }
-> = {
+export const TASK_STATUS_LABELS: Record<TaskStatus, { label: string, variant: 'default' | 'secondary' | 'outline' }> = {
   TODO: { label: 'در انتظار', variant: 'secondary' },
   IN_PROGRESS: { label: 'در حال انجام', variant: 'default' },
   DONE: { label: 'انجام شده', variant: 'outline' },

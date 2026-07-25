@@ -1,5 +1,6 @@
 import { TaskStatus } from '../../../app/generated/prisma/client'
 import { prisma } from '../../utils/prisma'
+import { buildCompletionTrend } from '../../utils/dashboardAnalytics'
 
 export default defineEventHandler(async (event) => {
   const session = await requireUserSession(event)
@@ -7,6 +8,7 @@ export default defineEventHandler(async (event) => {
 
   const now = new Date()
   const sevenDaysFromNow = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000)
+  const sixDaysAgo = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - 6))
 
   try {
     const [
@@ -15,6 +17,8 @@ export default defineEventHandler(async (event) => {
       doneTasks,
       upcomingDeadlines,
       recentTasks,
+      taskStatusGroups,
+      recentlyCompletedTasks,
     ] = await Promise.all([
       prisma.projectMember.count({ where: { userId } }),
       prisma.task.count({
@@ -49,7 +53,30 @@ export default defineEventHandler(async (event) => {
           project: { select: { id: true, name: true } },
         },
       }),
+      prisma.task.groupBy({
+        by: ['status'],
+        where: { assigneeId: userId },
+        _count: { _all: true },
+      }),
+      prisma.task.findMany({
+        where: {
+          assigneeId: userId,
+          status: TaskStatus.DONE,
+          updatedAt: { gte: sixDaysAgo, lte: now },
+        },
+        select: { updatedAt: true },
+      }),
     ])
+
+    const taskStatusBreakdown = {
+      TODO: 0,
+      IN_PROGRESS: 0,
+      DONE: 0,
+    }
+
+    for (const group of taskStatusGroups) {
+      taskStatusBreakdown[group.status] = group._count._all
+    }
 
     return {
       stats: {
@@ -58,6 +85,8 @@ export default defineEventHandler(async (event) => {
         doneTasks,
         upcomingDeadlines,
       },
+      taskStatusBreakdown,
+      completionTrend: buildCompletionTrend(recentlyCompletedTasks, now),
       recentTasks: recentTasks.map(task => ({
         id: task.id,
         title: task.title,
