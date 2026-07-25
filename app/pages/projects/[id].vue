@@ -78,13 +78,7 @@
         </UiCardContent>
       </UiCard>
 
-      <UiCard class="border-dashed">
-        <UiCardContent class="flex flex-col items-center py-12 text-center">
-          <LayoutDashboard class="mb-4 size-10 text-text-muted" />
-          <UiCardTitle>تسک‌ها و کانبان</UiCardTitle>
-          <UiCardDescription class="mt-2">به‌زودی در فازهای ۱۰ و ۱۱</UiCardDescription>
-        </UiCardContent>
-      </UiCard>
+      <KanbanBoard :project-id="projectId" />
     </template>
 
     <UiDialog :open="dialogOpen" @update:open="handleDialogOpenChange">
@@ -113,10 +107,11 @@
 </template>
 
 <script setup lang="ts">
-import { ArrowRight, FolderKanban, LayoutDashboard, UserMinus, UserPlus } from '@lucide/vue'
+import { ArrowRight, FolderKanban, UserMinus, UserPlus } from '@lucide/vue'
 import { toTypedSchema } from '@vee-validate/zod'
 import { useField, useForm } from 'vee-validate'
 import { z } from 'zod'
+import KanbanBoard from '~/components/modules/kanban/KanbanBoard.vue'
 import type { ProjectMember } from '~/composables/useProjectDetails'
 
 definePageMeta({ title: 'جزئیات پروژه' })
