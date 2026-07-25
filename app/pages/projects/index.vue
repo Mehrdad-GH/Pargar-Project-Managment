@@ -32,7 +32,9 @@
       <UiCard v-for="project in projects" :key="project.id" class="transition-fast hover:border-primary/40">
         <UiCardHeader class="flex-row items-start justify-between gap-3">
           <div class="min-w-0">
-            <UiCardTitle class="truncate">{{ project.name }}</UiCardTitle>
+            <NuxtLink :to="`/projects/${project.id}`" class="block truncate hover:text-primary">
+              <UiCardTitle>{{ project.name }}</UiCardTitle>
+            </NuxtLink>
             <UiCardDescription class="mt-1">{{ project.role === 'OWNER' ? 'مالک' : 'عضو' }}</UiCardDescription>
           </div>
           <UiDropdownMenu>
