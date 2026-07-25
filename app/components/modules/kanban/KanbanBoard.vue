@@ -33,8 +33,17 @@
           :accent-class="column.accentClass"
           :disabled="updateTask.isPending.value"
           @task-dropped="handleTaskDropped"
+          @task-click="openTaskDetails"
+          @drag-state="isDragging = $event"
         />
       </div>
+
+      <TaskDetailDialog
+        v-model:open="detailDialogOpen"
+        :task="selectedTask"
+        :project-id="projectId"
+        :members="projectQuery.data.value?.project.members ?? []"
+      />
     </template>
   </section>
 </template>
@@ -42,11 +51,17 @@
 <script setup lang="ts">
 import type { Task } from '~/composables/useTasks'
 import type { TaskStatus } from '~~/shared/schemas/task.schema'
+import TaskDetailDialog from '../tasks/TaskDetailDialog.vue'
 import KanbanColumn from './KanbanColumn.vue'
 
 const props = defineProps<{ projectId: string }>()
 const { tasksQuery, updateTask } = useTasks(toRef(props, 'projectId'))
+const { projectQuery } = useProjectDetails(toRef(props, 'projectId'))
 const mutationError = ref('')
+const selectedTaskId = ref<string | null>(null)
+const detailDialogOpen = ref(false)
+const isDragging = ref(false)
+const selectedTask = computed(() => tasksQuery.data.value?.tasks.find(task => task.id === selectedTaskId.value) ?? null)
 
 const columns: Array<{ status: TaskStatus, title: string, accentClass: string }> = [
   { status: 'TODO', title: 'در انتظار', accentClass: 'bg-text-muted' },
@@ -86,6 +101,12 @@ async function handleTaskDropped(task: Task, status: TaskStatus) {
     syncColumns(tasksQuery.data.value?.tasks ?? [])
     mutationError.value = getErrorMessage(error, 'خطا در تغییر وضعیت تسک')
   }
+}
+
+function openTaskDetails(task: Task) {
+  if (isDragging.value) return
+  selectedTaskId.value = task.id
+  detailDialogOpen.value = true
 }
 
 function getErrorMessage(error: unknown, fallback: string) {

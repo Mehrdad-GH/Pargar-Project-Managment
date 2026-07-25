@@ -21,10 +21,12 @@
       ghost-class="kanban-task-ghost"
       drag-class="kanban-task-drag"
       :disabled="disabled"
+      @start="emit('drag-state', true)"
+      @end="emit('drag-state', false)"
       @update:model-value="emit('update:modelValue', $event)"
       @add="handleAdd"
     >
-      <TaskCard v-for="task in modelValue" :key="task.id" :task="task" />
+      <TaskCard v-for="task in modelValue" :key="task.id" :task="task" @task-click="emit('task-click', $event)" />
 
       <div
         v-if="modelValue.length === 0"
@@ -53,6 +55,8 @@ const props = defineProps<{
 const emit = defineEmits<{
   'update:modelValue': [tasks: Task[]]
   'task-dropped': [task: Task, status: TaskStatus]
+  'task-click': [task: Task]
+  'drag-state': [dragging: boolean]
 }>()
 
 function handleAdd(event: SortableEvent) {

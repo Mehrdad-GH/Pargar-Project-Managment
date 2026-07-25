@@ -1,5 +1,12 @@
 <template>
-  <article class="kanban-task-card cursor-grab rounded-lg border border-border bg-surface p-4 shadow-sm transition-colors hover:border-border-strong hover:bg-surface-hover active:cursor-grabbing">
+  <article
+    class="kanban-task-card cursor-grab rounded-lg border border-border bg-surface p-4 shadow-sm transition-colors hover:border-border-strong hover:bg-surface-hover active:cursor-grabbing"
+    role="button"
+    tabindex="0"
+    @click="emit('task-click', task)"
+    @keydown.enter.prevent="emit('task-click', task)"
+    @keydown.space.prevent="emit('task-click', task)"
+  >
     <h4 class="text-sm font-medium leading-6 text-text-primary">{{ task.title }}</h4>
 
     <div class="mt-4 flex min-h-7 items-center justify-between gap-3">
@@ -35,6 +42,7 @@ import dayjs from 'dayjs'
 import type { Task } from '~/composables/useTasks'
 
 const props = defineProps<{ task: Task }>()
+const emit = defineEmits<{ 'task-click': [task: Task] }>()
 
 const deadline = computed(() => {
   if (!props.task.dueDate) return null
