@@ -20,17 +20,27 @@
       </div>
       <span v-else />
 
-      <UiAvatar v-if="task.assignee" class="size-7 border border-border" :title="task.assignee.name">
-        <UiAvatarImage v-if="task.assignee.avatarUrl" :src="task.assignee.avatarUrl" :alt="task.assignee.name" />
-        <UiAvatarFallback class="text-[10px] text-text-secondary">{{ getInitials(task.assignee.name) }}</UiAvatarFallback>
-      </UiAvatar>
       <div
-        v-else
-        class="flex size-7 items-center justify-center rounded-full border border-dashed border-border-strong text-text-muted"
-        title="بدون مسئول"
-        aria-label="بدون مسئول"
+        class="group relative"
+        :aria-label="assigneeLabel"
+        tabindex="0"
       >
-        <UserRound class="size-3.5" />
+        <UiAvatar v-if="task.assignee" class="size-7 border border-border">
+          <UiAvatarImage v-if="task.assignee.avatarUrl" :src="task.assignee.avatarUrl" :alt="task.assignee.name" />
+          <UiAvatarFallback class="text-[10px] text-text-secondary">{{ getInitials(task.assignee.name) }}</UiAvatarFallback>
+        </UiAvatar>
+        <div
+          v-else
+          class="flex size-7 items-center justify-center rounded-full border border-dashed border-border-strong text-text-muted"
+        >
+          <UserRound class="size-3.5" />
+        </div>
+        <span
+          role="tooltip"
+          class="pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 hidden -translate-x-1/2 whitespace-nowrap rounded-md bg-text-primary px-2 py-1 text-[11px] text-surface shadow-md group-hover:block group-focus:block"
+        >
+          {{ assigneeLabel }}
+        </span>
       </div>
     </div>
   </article>
@@ -43,6 +53,7 @@ import type { Task } from '~/composables/useTasks'
 
 const props = defineProps<{ task: Task }>()
 const emit = defineEmits<{ 'task-click': [task: Task] }>()
+const assigneeLabel = computed(() => props.task.assignee?.name ?? 'بدون مسئول')
 
 const deadline = computed(() => {
   if (!props.task.dueDate) return null

@@ -5,9 +5,31 @@
         <h2 class="text-lg font-semibold text-text-primary">تسک‌ها و کانبان</h2>
         <p class="mt-1 text-sm text-text-muted">برای تغییر وضعیت، کارت‌ها را بین ستون‌ها جابه‌جا کنید.</p>
       </div>
-      <span v-if="tasksQuery.data.value" class="latin-numerals text-xs text-text-muted">
-        {{ tasksQuery.data.value.tasks.length }} تسک
-      </span>
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="inline-flex rounded-lg border border-border bg-surface p-1" aria-label="فیلتر تسک‌ها">
+          <button
+            type="button"
+            class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors"
+            :class="!onlyMine ? 'bg-primary text-primary-foreground' : 'text-text-secondary hover:bg-surface-hover'"
+            :aria-pressed="!onlyMine"
+            @click="onlyMine = false"
+          >
+            همه تسک‌ها
+          </button>
+          <button
+            type="button"
+            class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors"
+            :class="onlyMine ? 'bg-primary text-primary-foreground' : 'text-text-secondary hover:bg-surface-hover'"
+            :aria-pressed="onlyMine"
+            @click="onlyMine = true"
+          >
+            فقط تسک‌های من
+          </button>
+        </div>
+        <span v-if="tasksQuery.data.value" class="latin-numerals text-xs text-text-muted">
+          {{ visibleTasks.length }} تسک
+        </span>
+      </div>
     </div>
 
     <div v-if="tasksQuery.isLoading.value" class="grid gap-4 lg:grid-cols-3">
@@ -51,17 +73,25 @@
 <script setup lang="ts">
 import type { Task } from '~/composables/useTasks'
 import type { TaskStatus } from '~~/shared/schemas/task.schema'
+import { filterTasksByAssignee } from '~/utils/taskFilters'
 import TaskDetailDialog from '../tasks/TaskDetailDialog.vue'
 import KanbanColumn from './KanbanColumn.vue'
 
 const props = defineProps<{ projectId: string }>()
 const { tasksQuery, updateTask } = useTasks(toRef(props, 'projectId'))
 const { projectQuery } = useProjectDetails(toRef(props, 'projectId'))
+const { user } = useAuthUser()
 const mutationError = ref('')
+const onlyMine = ref(false)
 const selectedTaskId = ref<string | null>(null)
 const detailDialogOpen = ref(false)
 const isDragging = ref(false)
 const selectedTask = computed(() => tasksQuery.data.value?.tasks.find(task => task.id === selectedTaskId.value) ?? null)
+const visibleTasks = computed(() => filterTasksByAssignee(
+  tasksQuery.data.value?.tasks ?? [],
+  onlyMine.value,
+  user.value?.id,
+))
 
 const columns: Array<{ status: TaskStatus, title: string, accentClass: string }> = [
   { status: 'TODO', title: 'در انتظار', accentClass: 'bg-text-muted' },
@@ -76,8 +106,8 @@ const groupedTasks = reactive<Record<TaskStatus, Task[]>>({
 })
 
 watch(
-  () => tasksQuery.data.value?.tasks,
-  (tasks) => syncColumns(tasks ?? []),
+  visibleTasks,
+  tasks => syncColumns(tasks),
   { immediate: true },
 )
 
@@ -98,7 +128,7 @@ async function handleTaskDropped(task: Task, status: TaskStatus) {
     await updateTask.mutateAsync({ id: task.id, payload: { status } })
   } catch (error: unknown) {
     task.status = previousStatus
-    syncColumns(tasksQuery.data.value?.tasks ?? [])
+    syncColumns(visibleTasks.value)
     mutationError.value = getErrorMessage(error, 'خطا در تغییر وضعیت تسک')
   }
 }
