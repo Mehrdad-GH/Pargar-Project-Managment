@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { Task } from '../app/composables/useTasks'
-import { filterTasksByAssignee } from '../app/utils/taskFilters'
+import { filterTasks } from '../app/utils/taskFilters'
 
 const tasks = [
   { id: 'mine', assignee: { id: 'user-1' } },
@@ -8,16 +8,15 @@ const tasks = [
   { id: 'unassigned', assignee: null },
 ] as Task[]
 
-describe('filterTasksByAssignee', () => {
-  it('returns every task when the personal filter is disabled', () => {
-    expect(filterTasksByAssignee(tasks, false, 'user-1')).toEqual(tasks)
+describe('filterTasks', () => {
+  it('filters by assignee while preserving all tasks for the all option', () => {
+    expect(filterTasks(tasks, { onlyMine: false, userId: 'user-1', assigneeId: 'all' })).toEqual(tasks)
+    expect(filterTasks(tasks, { onlyMine: false, userId: 'user-1', assigneeId: 'user-2' }).map(task => task.id)).toEqual(['theirs'])
+    expect(filterTasks(tasks, { onlyMine: false, userId: 'user-1', assigneeId: 'unassigned' }).map(task => task.id)).toEqual(['unassigned'])
   })
 
-  it('returns only tasks assigned to the authenticated user', () => {
-    expect(filterTasksByAssignee(tasks, true, 'user-1').map(task => task.id)).toEqual(['mine'])
-  })
-
-  it('returns no tasks when the personal filter is enabled without a user ID', () => {
-    expect(filterTasksByAssignee(tasks, true, undefined)).toEqual([])
+  it('combines only mine and assignee filters with AND semantics', () => {
+    expect(filterTasks(tasks, { onlyMine: true, userId: 'user-1', assigneeId: 'user-1' }).map(task => task.id)).toEqual(['mine'])
+    expect(filterTasks(tasks, { onlyMine: true, userId: 'user-1', assigneeId: 'user-2' })).toEqual([])
   })
 })

@@ -6,6 +6,18 @@
         <p class="mt-1 text-sm text-text-muted">برای تغییر وضعیت، کارت‌ها را بین ستون‌ها جابه‌جا کنید.</p>
       </div>
       <div class="flex flex-wrap items-center gap-3">
+        <UiSelect v-model="selectedAssigneeId">
+          <UiSelectTrigger class="w-44" aria-label="فیلتر بر اساس مسئول">
+            <UiSelectValue placeholder="همه مسئولان" />
+          </UiSelectTrigger>
+          <UiSelectContent>
+            <UiSelectItem value="all">همه مسئولان</UiSelectItem>
+            <UiSelectItem value="unassigned">بدون مسئول</UiSelectItem>
+            <UiSelectItem v-for="member in assigneeOptions" :key="member.userId" :value="member.userId">
+              {{ member.name }}
+            </UiSelectItem>
+          </UiSelectContent>
+        </UiSelect>
         <div class="inline-flex rounded-lg border border-border bg-surface p-1" aria-label="فیلتر تسک‌ها">
           <button
             type="button"
@@ -49,8 +61,8 @@
 
       <CommonEmptyState
         v-if="!visibleTasks.length"
-        title="این پروژه تسکی ندارد"
-        :description="onlyMine ? 'تسکی به شما اختصاص داده نشده است.' : 'تسک‌های این پروژه در اینجا نمایش داده می‌شوند.'"
+        :title="hasActiveFilter ? 'تسکی با این فیلتر پیدا نشد' : 'این پروژه تسکی ندارد'"
+        :description="hasActiveFilter ? 'فیلتر مسئول یا گزینه «فقط تسک‌های من» را تغییر دهید.' : 'تسک‌های این پروژه در اینجا نمایش داده می‌شوند.'"
       />
       <div v-else class="grid items-start gap-4 overflow-x-auto pb-2 lg:grid-cols-3">
         <KanbanColumn
@@ -80,7 +92,7 @@
 <script setup lang="ts">
 import type { Task } from '~/composables/useTasks'
 import type { TaskStatus } from '~~/shared/schemas/task.schema'
-import { filterTasksByAssignee } from '~/utils/taskFilters'
+import { filterTasks } from '~/utils/taskFilters'
 import TaskDetailDialog from '../tasks/TaskDetailDialog.vue'
 import KanbanColumn from './KanbanColumn.vue'
 import { getErrorMessage } from '~/utils/errors'
@@ -91,15 +103,22 @@ const { projectQuery } = useProjectDetails(toRef(props, 'projectId'))
 const { user } = useAuthUser()
 const mutationError = ref('')
 const onlyMine = ref(false)
+const selectedAssigneeId = ref('all')
 const selectedTaskId = ref<string | null>(null)
 const detailDialogOpen = ref(false)
 const isDragging = ref(false)
 const { success } = useToast()
+const assigneeOptions = computed(() => [...(projectQuery.data.value?.project.members ?? [])]
+  .sort((left, right) => left.name.localeCompare(right.name, 'fa')))
+const hasActiveFilter = computed(() => onlyMine.value || selectedAssigneeId.value !== 'all')
 const selectedTask = computed(() => tasksQuery.data.value?.tasks.find(task => task.id === selectedTaskId.value) ?? null)
-const visibleTasks = computed(() => filterTasksByAssignee(
+const visibleTasks = computed(() => filterTasks(
   tasksQuery.data.value?.tasks ?? [],
-  onlyMine.value,
-  user.value?.id,
+  {
+    onlyMine: onlyMine.value,
+    userId: user.value?.id,
+    assigneeId: selectedAssigneeId.value,
+  },
 ))
 
 const columns: Array<{ status: TaskStatus, title: string, accentClass: string }> = [

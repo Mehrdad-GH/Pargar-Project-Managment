@@ -11,6 +11,11 @@
       </UiButton>
     </div>
 
+    <div v-if="!projectsQuery.isLoading.value && !projectsQuery.isError.value && projects.length" class="relative max-w-md">
+      <Search class="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-text-muted" />
+      <UiInput v-model="projectSearch" type="search" class="pr-9" placeholder="جست‌وجو در نام پروژه‌ها..." aria-label="جست‌وجوی پروژه‌ها" />
+    </div>
+
     <div v-if="projectsQuery.isLoading.value" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
       <UiSkeleton v-for="index in 6" :key="index" class="h-44 w-full" />
     </div>
@@ -30,8 +35,17 @@
       <template #action><UiButton @click="openCreateDialog">پروژه جدید</UiButton></template>
     </CommonEmptyState>
 
+    <CommonEmptyState
+      v-else-if="!filteredProjects.length"
+      title="پروژه‌ای پیدا نشد"
+      description="عبارت جست‌وجو را تغییر دهید و دوباره امتحان کنید."
+    >
+      <template #icon><SearchX class="size-6" /></template>
+      <template #action><UiButton variant="outline" @click="projectSearch = ''">پاک‌کردن جست‌وجو</UiButton></template>
+    </CommonEmptyState>
+
     <div v-else class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-      <UiCard v-for="project in projects" :key="project.id" class="transition-fast hover:border-primary/40">
+      <UiCard v-for="project in filteredProjects" :key="project.id" class="transition-fast hover:border-primary/40">
         <UiCardHeader class="flex-row items-start justify-between gap-3">
           <div class="min-w-0">
             <NuxtLink :to="`/projects/${project.id}`" class="block truncate hover:text-primary">
@@ -122,16 +136,19 @@
 
 <script setup lang="ts">
 import { toTypedSchema } from '@vee-validate/zod'
-import { EllipsisVertical, FolderKanban, Pencil, Plus, Trash2 } from '@lucide/vue'
+import { EllipsisVertical, FolderKanban, Pencil, Plus, Search, SearchX, Trash2 } from '@lucide/vue'
 import { useField, useForm } from 'vee-validate'
 import { z } from 'zod'
 import type { Project } from '~/composables/useProjects'
 import { getErrorMessage } from '~/utils/errors'
+import { filterProjectsByName } from '~/utils/projectFilters'
 
 definePageMeta({ title: 'پروژه‌ها' })
 
 const { projectsQuery, createProject, updateProject, deleteProject } = useProjects()
 const projects = computed(() => projectsQuery.data.value?.projects ?? [])
+const projectSearch = ref('')
+const filteredProjects = computed(() => filterProjectsByName(projects.value, projectSearch.value))
 const dialogOpen = ref(false)
 const editingProject = ref<Project | null>(null)
 const formError = ref('')
