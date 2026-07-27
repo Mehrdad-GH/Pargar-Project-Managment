@@ -6,6 +6,10 @@
         <p class="mt-1 text-sm text-text-muted">برای تغییر وضعیت، کارت‌ها را بین ستون‌ها جابه‌جا کنید.</p>
       </div>
       <div class="flex flex-wrap items-center gap-3">
+        <UiButton class="gap-2" @click="createDialogOpen = true">
+          <Plus class="size-4" />
+          تسک جدید
+        </UiButton>
         <UiSelect v-model="selectedAssigneeId">
           <UiSelectTrigger class="w-44" aria-label="فیلتر بر اساس مسئول">
             <UiSelectValue placeholder="همه مسئولان" />
@@ -85,14 +89,17 @@
         :project-id="projectId"
         :members="projectQuery.data.value?.project.members ?? []"
       />
+      <TaskCreateDialog v-model:open="createDialogOpen" :project-id="projectId" />
     </template>
   </section>
 </template>
 
 <script setup lang="ts">
+import { Plus } from '@lucide/vue'
 import type { Task } from '~/composables/useTasks'
 import type { TaskStatus } from '~~/shared/schemas/task.schema'
 import { filterTasks } from '~/utils/taskFilters'
+import TaskCreateDialog from '../tasks/TaskCreateDialog.vue'
 import TaskDetailDialog from '../tasks/TaskDetailDialog.vue'
 import KanbanColumn from './KanbanColumn.vue'
 import { getErrorMessage } from '~/utils/errors'
@@ -106,6 +113,7 @@ const onlyMine = ref(false)
 const selectedAssigneeId = ref('all')
 const selectedTaskId = ref<string | null>(null)
 const detailDialogOpen = ref(false)
+const createDialogOpen = ref(false)
 const isDragging = ref(false)
 const { success } = useToast()
 const assigneeOptions = computed(() => [...(projectQuery.data.value?.project.members ?? [])]
