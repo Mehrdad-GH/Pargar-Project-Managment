@@ -22,6 +22,7 @@ export interface DashboardSummaryResponse {
   taskStatusBreakdown: Record<TaskStatus, number>
   completionTrend: Array<{ date: string, completed: number }>
   recentTasks: DashboardRecentTask[]
+  recentProjectActivity: DashboardRecentTask[]
 }
 
 export const TASK_STATUS_LABELS: Record<TaskStatus, { label: string, variant: 'default' | 'secondary' | 'outline' }> = {

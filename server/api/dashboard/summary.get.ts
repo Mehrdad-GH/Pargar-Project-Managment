@@ -19,6 +19,7 @@ export default defineEventHandler(async (event) => {
       recentTasks,
       taskStatusGroups,
       recentlyCompletedTasks,
+      recentProjectActivity,
     ] = await Promise.all([
       prisma.projectMember.count({ where: { userId } }),
       prisma.task.count({
@@ -66,6 +67,12 @@ export default defineEventHandler(async (event) => {
         },
         select: { updatedAt: true },
       }),
+      prisma.task.findMany({
+        where: { project: { members: { some: { userId } } } },
+        orderBy: { updatedAt: 'desc' },
+        take: 5,
+        select: { id: true, title: true, status: true, updatedAt: true, project: { select: { id: true, name: true } } },
+      }),
     ])
 
     const taskStatusBreakdown = {
@@ -94,6 +101,15 @@ export default defineEventHandler(async (event) => {
         projectId: task.project.id,
         projectName: task.project.name,
         dueDate: task.dueDate?.toISOString() ?? null,
+        updatedAt: task.updatedAt.toISOString(),
+      })),
+      recentProjectActivity: recentProjectActivity.map(task => ({
+        id: task.id,
+        title: task.title,
+        status: task.status,
+        projectId: task.project.id,
+        projectName: task.project.name,
+        dueDate: null,
         updatedAt: task.updatedAt.toISOString(),
       })),
     }
