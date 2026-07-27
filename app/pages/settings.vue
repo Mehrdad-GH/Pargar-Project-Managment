@@ -14,7 +14,7 @@
         <form class="space-y-5" @submit.prevent="submitProfile">
           <div class="flex items-center gap-4">
             <UiAvatar class="size-16">
-              <UiAvatarImage v-if="avatarUrl" :src="avatarUrl" :alt="name || 'آواتار کاربر'" />
+              <UiAvatarImage v-if="avatarPreview" :src="avatarPreview" :alt="name || 'آواتار کاربر'" />
               <UiAvatarFallback class="bg-surface-hover text-text-secondary">{{ initials }}</UiAvatarFallback>
             </UiAvatar>
             <p class="text-sm text-text-secondary">پیش‌نمایش آواتار</p>
@@ -32,9 +32,13 @@
           </div>
 
           <div class="space-y-2">
-            <UiLabel for="settings-avatar">آدرس آواتار</UiLabel>
-            <UiInput id="settings-avatar" v-model="avatarUrl" type="url" inputmode="url" placeholder="https://example.com/avatar.jpg" :aria-invalid="Boolean(profileErrors.avatarUrl)" />
-            <p v-if="profileErrors.avatarUrl" class="text-sm text-danger">{{ profileErrors.avatarUrl }}</p>
+            <UiLabel for="settings-avatar">آپلود آواتار</UiLabel>
+            <UiInput id="settings-avatar" type="file" accept="image/png,image/jpeg,image/webp" :disabled="uploadingAvatar" @change="selectAvatar" />
+            <p class="text-xs text-text-muted">PNG، JPG یا WEBP — حداکثر ۲ مگابایت</p>
+            <p v-if="avatarError" class="text-sm text-danger">{{ avatarError }}</p>
+            <UiButton v-if="selectedAvatar" type="button" variant="outline" :disabled="uploadingAvatar" @click="uploadAvatar">
+              {{ uploadingAvatar ? 'در حال آپلود...' : 'آپلود تصویر' }}
+            </UiButton>
           </div>
 
           <p v-if="profileError" class="text-sm text-danger">{{ profileError }}</p>
@@ -87,13 +91,15 @@ const savingPassword = ref(false)
 const profileForm = useForm({
   validationSchema: toTypedSchema(z.object({
     name: z.string().trim().min(1, 'نام الزامی است').max(100, 'نام نمی‌تواند بیشتر از ۱۰۰ کاراکتر باشد'),
-    avatarUrl: z.string().trim().url('آدرس آواتار معتبر نیست').or(z.literal('')),
   })),
-  initialValues: { name: user.value?.name ?? '', avatarUrl: user.value?.avatarUrl ?? '' },
+  initialValues: { name: user.value?.name ?? '' },
 })
 const { value: name } = useField<string>('name', undefined, { form: profileForm })
-const { value: avatarUrl } = useField<string>('avatarUrl', undefined, { form: profileForm })
 const profileErrors = profileForm.errors
+const selectedAvatar = ref<File | null>(null)
+const avatarPreview = ref(user.value?.avatarUrl ?? '')
+const avatarError = ref('')
+const uploadingAvatar = ref(false)
 
 const passwordForm = useForm({
   validationSchema: toTypedSchema(z.object({
@@ -107,6 +113,41 @@ const { value: newPassword } = useField<string>('newPassword', undefined, { form
 const passwordErrors = passwordForm.errors
 
 const initials = computed(() => name.value.trim().split(/\s+/).filter(Boolean).map(part => part[0]).slice(0, 2).join('') || '?')
+
+function selectAvatar(event: Event) {
+  avatarError.value = ''
+  const file = (event.target as HTMLInputElement).files?.[0] ?? null
+  if (!file) return
+  if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) {
+    avatarError.value = 'فقط فایل PNG، JPG یا WEBP مجاز است'
+    return
+  }
+  if (file.size > 2 * 1024 * 1024) {
+    avatarError.value = 'حجم آواتار نباید بیشتر از ۲ مگابایت باشد'
+    return
+  }
+  selectedAvatar.value = file
+  avatarPreview.value = URL.createObjectURL(file)
+}
+
+async function uploadAvatar() {
+  if (!selectedAvatar.value) return
+  avatarError.value = ''
+  uploadingAvatar.value = true
+  const body = new FormData()
+  body.append('file', selectedAvatar.value)
+  try {
+    const result = await $fetch<{ avatarUrl: string }>('/api/users/avatar', { method: 'POST', body })
+    avatarPreview.value = result.avatarUrl
+    selectedAvatar.value = null
+    await refreshSession()
+    success('آواتار با موفقیت آپلود شد')
+  } catch (error) {
+    avatarError.value = getErrorMessage(error, 'خطا در آپلود آواتار')
+  } finally {
+    uploadingAvatar.value = false
+  }
+}
 
 const submitProfile = profileForm.handleSubmit(async (values) => {
   profileError.value = ''
