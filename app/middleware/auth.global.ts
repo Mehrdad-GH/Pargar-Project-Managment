@@ -1,13 +1,13 @@
 export default defineNuxtRouteMiddleware((to) => {
   const { loggedIn } = useUserSession()
   
-  const isLoginPage = to.path === '/login'
+  const isPublicPage = to.path === '/login' || to.path === '/register'
   
-  if (!loggedIn.value && !isLoginPage) {
+  if (!loggedIn.value && !isPublicPage) {
     return navigateTo('/login')
   }
   
-  if (loggedIn.value && isLoginPage) {
+  if (loggedIn.value && isPublicPage) {
     return navigateTo('/')
   }
 })

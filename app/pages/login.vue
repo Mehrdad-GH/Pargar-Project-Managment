@@ -38,6 +38,9 @@
           <UiButton type="submit" class="w-full" :disabled="loading">
             {{ loading ? 'در حال ورود...' : 'ورود' }}
           </UiButton>
+          <p class="text-center text-sm text-text-secondary">
+            حساب نداری؟ <NuxtLink to="/register" class="font-medium text-primary hover:underline">ثبت‌نام کن</NuxtLink>
+          </p>
         </form>
       </UiCardContent>
     </UiCard>
