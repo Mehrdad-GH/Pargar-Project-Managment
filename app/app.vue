@@ -1,6 +1,8 @@
 <template>
-  <NuxtLayout>
-    <NuxtPage />
-  </NuxtLayout>
-  <CommonToastViewport />
+  <Html class="dark">
+    <NuxtLayout>
+      <NuxtPage />
+    </NuxtLayout>
+    <CommonToastViewport />
+  </Html>
 </template>

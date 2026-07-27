@@ -35,28 +35,63 @@
 
 /* Root CSS Custom Properties (Color Tokens) */
 :root {
-  /* Background Colors */
-  --color-bg: #09090B;
-  --color-surface: #111113;
-  --color-surface-hover: #17171A;
-  
-  /* Border Colors */
-  --color-border: #27272A;
-  --color-border-strong: #3F3F46;
-  
-  /* Primary Colors */
-  --color-primary: #4F46E5;
-  --color-primary-hover: #6366F1;
-  
-  /* Text Colors */
-  --color-text-primary: #FAFAFA;
-  --color-text-secondary: #A1A1AA;
-  --color-text-muted: #71717A;
+ --color-bg:            #111113;   /* قبلاً #09090B */
+--color-surface:       #1C1C1F;   /* قبلاً #111113 */
+--color-surface-hover: #232326;   /* قبلاً #17171A */
+--color-border:        #2E2E32;   /* قبلاً #27272A */
+--color-border-strong: #3f3e3abd;   /* قبلاً #3F3F46 */
+--color-primary:       #4F46E5;   /* بدون تغییر */
+--color-primary-hover: #6366F1;   /* بدون تغییر */
+--color-text-primary:  #F5F5F7;   /* قبلاً #FAFAFA */
+--color-text-secondary:#B4B4B9;   /* قبلاً #A1A1AA */
+--color-text-muted:    #828288;   /* قبلاً #71717A */
   
   /* Semantic Colors */
   --color-success: #22C55E;
   --color-warning: #EAB308;
   --color-danger: #EF4444;
+
+  --background: 240 5.1% 11.6%;
+  --foreground: 240 11.1% 96.5%;
+  --card: 240 4.1% 14.3%;
+  --card-foreground: 240 11.1% 96.5%;
+  --popover: 240 4.1% 14.3%;
+  --popover-foreground: 240 11.1% 96.5%;
+  --primary: 243.4 75.4% 58.6%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 240 4.1% 14.3%;
+  --secondary-foreground: 240 3.4% 71.6%;
+  --muted: 240 4.1% 14.3%;
+  --muted-foreground: 240 2.5% 52.2%;
+  --accent: 240 4.1% 14.3%;
+  --accent-foreground: 240 11.1% 96.5%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 240 4.2% 18.8%;
+  --input: 240 4.2% 18.8%;
+  --ring: 243.4 75.4% 58.6%;
+}
+
+.dark {
+  --background: 240 5.1% 11.6%;
+  --foreground: 240 11.1% 96.5%;
+  --card: 240 4.1% 14.3%;
+  --card-foreground: 240 11.1% 96.5%;
+  --popover: 240 4.1% 14.3%;
+  --popover-foreground: 240 11.1% 96.5%;
+  --primary: 243.4 75.4% 58.6%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 240 4.1% 14.3%;
+  --secondary-foreground: 240 3.4% 71.6%;
+  --muted: 240 4.1% 14.3%;
+  --muted-foreground: 240 2.5% 52.2%;
+  --accent: 240 4.1% 14.3%;
+  --accent-foreground: 240 11.1% 96.5%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 240 4.2% 18.8%;
+  --input: 240 4.2% 18.8%;
+  --ring: 243.4 75.4% 58.6%;
 }
 
 /* Font Face Definitions for Yekan Bakh */
