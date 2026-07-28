@@ -6,11 +6,11 @@
           v-for="toast in toasts"
           :key="toast.id"
           role="status"
-          class="pointer-events-auto flex w-full max-w-sm items-center gap-3 rounded-xl border border-success/30 bg-surface px-4 py-3 text-sm text-text-primary shadow-xl"
+          class="pointer-events-auto flex w-full max-w-sm items-center gap-3 rounded-xl border border-success/30 bg-card px-4 py-3 text-sm text-foreground shadow-xl"
         >
           <CircleCheck class="size-5 shrink-0 text-success" />
           <span class="flex-1">{{ toast.message }}</span>
-          <button type="button" class="rounded-md p-1 text-text-muted transition-colors hover:bg-surface-hover hover:text-text-primary" aria-label="بستن اعلان" @click="dismiss(toast.id)">
+          <button type="button" class="rounded-md p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground" aria-label="بستن اعلان" @click="dismiss(toast.id)">
             <X class="size-4" />
           </button>
         </div>

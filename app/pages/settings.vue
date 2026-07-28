@@ -1,8 +1,8 @@
 <template>
   <div class="mx-auto max-w-3xl space-y-6">
     <div>
-      <h2 class="text-2xl font-semibold text-text-primary">تنظیمات</h2>
-      <p class="mt-1 text-sm text-text-secondary">اطلاعات حساب و رمز عبور خود را مدیریت کنید.</p>
+      <h2 class="text-2xl font-semibold text-foreground">تنظیمات</h2>
+      <p class="mt-1 text-sm text-secondary-foreground">اطلاعات حساب و رمز عبور خود را مدیریت کنید.</p>
     </div>
 
     <UiCard>
@@ -15,15 +15,15 @@
           <div class="flex items-center gap-4">
             <UiAvatar class="size-16">
               <UiAvatarImage v-if="avatarPreview" :src="avatarPreview" :alt="name || 'آواتار کاربر'" />
-              <UiAvatarFallback class="bg-surface-hover text-text-secondary">{{ initials }}</UiAvatarFallback>
+              <UiAvatarFallback class="bg-muted text-secondary-foreground">{{ initials }}</UiAvatarFallback>
             </UiAvatar>
-            <p class="text-sm text-text-secondary">پیش‌نمایش آواتار</p>
+            <p class="text-sm text-secondary-foreground">پیش‌نمایش آواتار</p>
           </div>
 
           <div class="space-y-2">
             <UiLabel for="settings-name">نام</UiLabel>
             <UiInput id="settings-name" v-model="name" autocomplete="name" :aria-invalid="Boolean(profileErrors.name)" />
-            <p v-if="profileErrors.name" class="text-sm text-danger">{{ profileErrors.name }}</p>
+            <p v-if="profileErrors.name" class="text-sm text-destructive">{{ profileErrors.name }}</p>
           </div>
 
           <div class="space-y-2">
@@ -34,14 +34,14 @@
           <div class="space-y-2">
             <UiLabel for="settings-avatar">آپلود آواتار</UiLabel>
             <UiInput id="settings-avatar" type="file" accept="image/png,image/jpeg,image/webp" :disabled="uploadingAvatar" @change="selectAvatar" />
-            <p class="text-xs text-text-muted">PNG، JPG یا WEBP — حداکثر ۲ مگابایت</p>
-            <p v-if="avatarError" class="text-sm text-danger">{{ avatarError }}</p>
+            <p class="text-xs text-muted-foreground">PNG، JPG یا WEBP — حداکثر ۲ مگابایت</p>
+            <p v-if="avatarError" class="text-sm text-destructive">{{ avatarError }}</p>
             <UiButton v-if="selectedAvatar" type="button" variant="outline" :disabled="uploadingAvatar" @click="uploadAvatar">
               {{ uploadingAvatar ? 'در حال آپلود...' : 'آپلود تصویر' }}
             </UiButton>
           </div>
 
-          <p v-if="profileError" class="text-sm text-danger">{{ profileError }}</p>
+          <p v-if="profileError" class="text-sm text-destructive">{{ profileError }}</p>
           <UiButton type="submit" :disabled="savingProfile">{{ savingProfile ? 'در حال ذخیره...' : 'ذخیره پروفایل' }}</UiButton>
         </form>
       </UiCardContent>
@@ -57,14 +57,14 @@
           <div class="space-y-2">
             <UiLabel for="current-password">رمز فعلی</UiLabel>
             <UiInput id="current-password" v-model="currentPassword" type="password" autocomplete="current-password" :aria-invalid="Boolean(passwordErrors.currentPassword)" />
-            <p v-if="passwordErrors.currentPassword" class="text-sm text-danger">{{ passwordErrors.currentPassword }}</p>
+            <p v-if="passwordErrors.currentPassword" class="text-sm text-destructive">{{ passwordErrors.currentPassword }}</p>
           </div>
           <div class="space-y-2">
             <UiLabel for="new-password">رمز جدید</UiLabel>
             <UiInput id="new-password" v-model="newPassword" type="password" autocomplete="new-password" :aria-invalid="Boolean(passwordErrors.newPassword)" />
-            <p v-if="passwordErrors.newPassword" class="text-sm text-danger">{{ passwordErrors.newPassword }}</p>
+            <p v-if="passwordErrors.newPassword" class="text-sm text-destructive">{{ passwordErrors.newPassword }}</p>
           </div>
-          <p v-if="passwordError" class="text-sm text-danger">{{ passwordError }}</p>
+          <p v-if="passwordError" class="text-sm text-destructive">{{ passwordError }}</p>
           <UiButton type="submit" :disabled="savingPassword">{{ savingPassword ? 'در حال تغییر...' : 'تغییر رمز عبور' }}</UiButton>
         </form>
       </UiCardContent>

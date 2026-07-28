@@ -1,6 +1,6 @@
 <template>
   <div class="space-y-6">
-    <NuxtLink to="/projects" class="inline-flex items-center gap-2 text-sm text-text-secondary hover:text-primary">
+    <NuxtLink to="/projects" class="inline-flex items-center gap-2 text-sm text-secondary-foreground hover:text-primary">
       <ArrowRight class="size-4" />
       بازگشت به پروژه‌ها
     </NuxtLink>
@@ -56,8 +56,8 @@
                 <UiAvatarFallback>{{ getInitials(member.name) }}</UiAvatarFallback>
               </UiAvatar>
               <div class="min-w-0 flex-1">
-                <p class="truncate font-medium text-text-primary">{{ member.name }}</p>
-                <p class="truncate text-sm text-text-muted">{{ member.email }}</p>
+                <p class="truncate font-medium text-foreground">{{ member.name }}</p>
+                <p class="truncate text-sm text-muted-foreground">{{ member.email }}</p>
               </div>
               <UiBadge :variant="member.role === 'OWNER' ? 'default' : 'outline'">
                 {{ member.role === 'OWNER' ? 'مالک' : 'عضو' }}
@@ -70,11 +70,11 @@
                 aria-label="حذف عضو"
                 @click="confirmRemoveMember(member)"
               >
-                <UserMinus class="size-4 text-danger" />
+                <UserMinus class="size-4 text-destructive" />
               </UiButton>
             </li>
           </ul>
-          <p v-if="memberError" class="mt-4 text-sm text-danger">{{ memberError }}</p>
+          <p v-if="memberError" class="mt-4 text-sm text-destructive">{{ memberError }}</p>
         </UiCardContent>
       </UiCard>
 
@@ -91,9 +91,9 @@
           <div class="space-y-2">
             <UiLabel for="member-email">ایمیل</UiLabel>
             <UiInput id="member-email" v-model="email" type="email" placeholder="user@example.com" :aria-invalid="Boolean(errors.email)" autofocus />
-            <p v-if="errors.email" class="text-sm text-danger">{{ errors.email }}</p>
+            <p v-if="errors.email" class="text-sm text-destructive">{{ errors.email }}</p>
           </div>
-          <p v-if="dialogError" class="text-sm text-danger">{{ dialogError }}</p>
+          <p v-if="dialogError" class="text-sm text-destructive">{{ dialogError }}</p>
           <UiDialogFooter>
             <UiButton type="button" variant="outline" @click="dialogOpen = false">انصراف</UiButton>
             <UiButton type="submit" :disabled="addMember.isPending.value">

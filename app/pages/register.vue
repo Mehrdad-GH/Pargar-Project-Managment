@@ -4,13 +4,13 @@
       <UiCardHeader><UiCardTitle class="text-center text-2xl">ساخت حساب پرگار</UiCardTitle><UiCardDescription class="text-center">برای شروع مدیریت پروژه ثبت‌نام کنید</UiCardDescription></UiCardHeader>
       <UiCardContent>
         <form class="space-y-4" @submit.prevent="submit">
-          <div class="space-y-1"><UiLabel for="name">نام</UiLabel><UiInput id="name" v-model="name" autocomplete="name" /><p v-if="errors.name" class="text-sm text-danger">{{ errors.name }}</p></div>
-          <div class="space-y-1"><UiLabel for="email">ایمیل</UiLabel><UiInput id="email" v-model="email" type="email" autocomplete="email" /><p v-if="errors.email" class="text-sm text-danger">{{ errors.email }}</p></div>
-          <div class="space-y-1"><UiLabel for="password">رمز عبور</UiLabel><UiInput id="password" v-model="password" type="password" autocomplete="new-password" /><p v-if="errors.password" class="text-sm text-danger">{{ errors.password }}</p></div>
-          <div class="space-y-1"><UiLabel for="confirmPassword">تکرار رمز عبور</UiLabel><UiInput id="confirmPassword" v-model="confirmPassword" type="password" autocomplete="new-password" /><p v-if="errors.confirmPassword" class="text-sm text-danger">{{ errors.confirmPassword }}</p></div>
-          <p v-if="formError" class="text-center text-sm text-danger">{{ formError }}</p>
+          <div class="space-y-1"><UiLabel for="name">نام</UiLabel><UiInput id="name" v-model="name" autocomplete="name" /><p v-if="errors.name" class="text-sm text-destructive">{{ errors.name }}</p></div>
+          <div class="space-y-1"><UiLabel for="email">ایمیل</UiLabel><UiInput id="email" v-model="email" type="email" autocomplete="email" /><p v-if="errors.email" class="text-sm text-destructive">{{ errors.email }}</p></div>
+          <div class="space-y-1"><UiLabel for="password">رمز عبور</UiLabel><UiInput id="password" v-model="password" type="password" autocomplete="new-password" /><p v-if="errors.password" class="text-sm text-destructive">{{ errors.password }}</p></div>
+          <div class="space-y-1"><UiLabel for="confirmPassword">تکرار رمز عبور</UiLabel><UiInput id="confirmPassword" v-model="confirmPassword" type="password" autocomplete="new-password" /><p v-if="errors.confirmPassword" class="text-sm text-destructive">{{ errors.confirmPassword }}</p></div>
+          <p v-if="formError" class="text-center text-sm text-destructive">{{ formError }}</p>
           <UiButton type="submit" class="w-full" :disabled="loading">{{ loading ? 'در حال ساخت حساب...' : 'ثبت‌نام' }}</UiButton>
-          <p class="text-center text-sm text-text-secondary">حساب داری؟ <NuxtLink to="/login" class="text-primary hover:underline">وارد شو</NuxtLink></p>
+          <p class="text-center text-sm text-secondary-foreground">حساب داری؟ <NuxtLink to="/login" class="text-primary hover:underline">وارد شو</NuxtLink></p>
         </form>
       </UiCardContent>
     </UiCard>

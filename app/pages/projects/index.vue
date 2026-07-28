@@ -2,8 +2,8 @@
   <div class="space-y-6">
     <div class="flex items-center justify-between gap-4">
       <div>
-        <h2 class="text-2xl font-semibold text-text-primary">پروژه‌ها</h2>
-        <p class="mt-1 text-sm text-text-secondary">پروژه‌های خود را ایجاد و مدیریت کنید.</p>
+        <h2 class="text-2xl font-semibold text-foreground">پروژه‌ها</h2>
+        <p class="mt-1 text-sm text-secondary-foreground">پروژه‌های خود را ایجاد و مدیریت کنید.</p>
       </div>
       <UiButton class="gap-2" @click="openCreateDialog">
         <Plus class="size-4" />
@@ -12,7 +12,7 @@
     </div>
 
     <div v-if="!projectsQuery.isLoading.value && !projectsQuery.isError.value && projects.length" class="relative max-w-md">
-      <Search class="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-text-muted" />
+      <Search class="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
       <UiInput v-model="projectSearch" type="search" class="pr-9" placeholder="جست‌وجو در نام پروژه‌ها..." aria-label="جست‌وجوی پروژه‌ها" />
     </div>
 
@@ -77,14 +77,14 @@
           </UiDropdownMenu>
         </UiCardHeader>
         <UiCardContent>
-          <p class="line-clamp-3 min-h-15 text-sm leading-6 text-text-secondary">
+          <p class="line-clamp-3 min-h-15 text-sm leading-6 text-secondary-foreground">
             {{ project.description || 'توضیحی برای این پروژه ثبت نشده است.' }}
           </p>
         </UiCardContent>
       </UiCard>
     </div>
 
-    <p v-if="deleteError" class="text-sm text-danger">{{ deleteError }}</p>
+    <p v-if="deleteError" class="text-sm text-destructive">{{ deleteError }}</p>
 
     <UiDialog :open="dialogOpen" @update:open="handleDialogOpenChange">
       <UiDialogContent>
@@ -105,7 +105,7 @@
               placeholder="مثلاً وب‌سایت شرکت"
               autofocus
             />
-            <p v-if="errors.name" class="text-sm text-danger">{{ errors.name }}</p>
+            <p v-if="errors.name" class="text-sm text-destructive">{{ errors.name }}</p>
           </div>
 
           <div class="space-y-2">
@@ -117,10 +117,10 @@
               placeholder="توضیح کوتاهی درباره پروژه"
               rows="4"
             />
-            <p v-if="errors.description" class="text-sm text-danger">{{ errors.description }}</p>
+            <p v-if="errors.description" class="text-sm text-destructive">{{ errors.description }}</p>
           </div>
 
-          <p v-if="formError" class="text-sm text-danger">{{ formError }}</p>
+          <p v-if="formError" class="text-sm text-destructive">{{ formError }}</p>
 
           <UiDialogFooter>
             <UiButton type="button" variant="outline" @click="closeDialog">انصراف</UiButton>

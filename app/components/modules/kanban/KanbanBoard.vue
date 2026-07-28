@@ -2,8 +2,8 @@
   <section class="space-y-4">
     <div class="flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h2 class="text-lg font-semibold text-text-primary">تسک‌ها و کانبان</h2>
-        <p class="mt-1 text-sm text-text-muted">برای تغییر وضعیت، کارت‌ها را بین ستون‌ها جابه‌جا کنید.</p>
+        <h2 class="text-lg font-semibold text-foreground">تسک‌ها و کانبان</h2>
+        <p class="mt-1 text-sm text-muted-foreground">برای تغییر وضعیت، کارت‌ها را بین ستون‌ها جابه‌جا کنید.</p>
       </div>
       <div class="flex flex-wrap items-center gap-3">
         <UiButton class="gap-2" @click="createDialogOpen = true">
@@ -22,11 +22,11 @@
             </UiSelectItem>
           </UiSelectContent>
         </UiSelect>
-        <div class="inline-flex rounded-lg border border-border bg-surface p-1" aria-label="فیلتر تسک‌ها">
+        <div class="inline-flex rounded-lg border border-border bg-card p-1" aria-label="فیلتر تسک‌ها">
           <button
             type="button"
             class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors"
-            :class="!onlyMine ? 'bg-primary text-primary-foreground' : 'text-text-secondary hover:bg-surface-hover'"
+            :class="!onlyMine ? 'bg-primary text-primary-foreground' : 'text-secondary-foreground hover:bg-muted'"
             :aria-pressed="!onlyMine"
             @click="onlyMine = false"
           >
@@ -35,14 +35,14 @@
           <button
             type="button"
             class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors"
-            :class="onlyMine ? 'bg-primary text-primary-foreground' : 'text-text-secondary hover:bg-surface-hover'"
+            :class="onlyMine ? 'bg-primary text-primary-foreground' : 'text-secondary-foreground hover:bg-muted'"
             :aria-pressed="onlyMine"
             @click="onlyMine = true"
           >
             فقط تسک‌های من
           </button>
         </div>
-        <span v-if="tasksQuery.data.value" class="latin-numerals text-xs text-text-muted">
+        <span v-if="tasksQuery.data.value" class="latin-numerals text-xs text-muted-foreground">
           {{ visibleTasks.length }} تسک
         </span>
       </div>
@@ -59,7 +59,7 @@
     />
 
     <template v-else>
-      <p v-if="mutationError" class="rounded-lg border border-danger/30 bg-surface p-3 text-sm text-danger">
+      <p v-if="mutationError" class="rounded-lg border border-destructive/30 bg-card p-3 text-sm text-destructive">
         {{ mutationError }}
       </p>
 

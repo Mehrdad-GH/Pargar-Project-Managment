@@ -1,19 +1,19 @@
 <template>
   <article
-    class="kanban-task-card cursor-grab rounded-lg border border-border bg-surface p-4 shadow-sm transition-colors hover:border-border-strong hover:bg-surface-hover active:cursor-grabbing"
+    class="kanban-task-card cursor-grab rounded-lg border border-border bg-card p-4 shadow-sm transition-colors hover:border-ring hover:bg-muted active:cursor-grabbing"
     role="button"
     tabindex="0"
     @click="emit('task-click', task)"
     @keydown.enter.prevent="emit('task-click', task)"
     @keydown.space.prevent="emit('task-click', task)"
   >
-    <h4 class="text-sm font-medium leading-6 text-text-primary">{{ task.title }}</h4>
+    <h4 class="text-sm font-medium leading-6 text-foreground">{{ task.title }}</h4>
 
     <div class="mt-4 flex min-h-7 items-center justify-between gap-3">
       <div
         v-if="deadline"
         class="flex items-center gap-1.5 text-xs"
-        :class="deadline.tone === 'danger' ? 'text-danger' : 'text-warning'"
+        :class="deadline.tone === 'danger' ? 'text-destructive' : 'text-warning'"
       >
         <CalendarClock class="size-3.5" />
         <span>{{ deadline.label }}</span>
@@ -27,11 +27,11 @@
       >
         <UiAvatar v-if="task.assignee" class="size-7 border border-border">
           <UiAvatarImage v-if="task.assignee.avatarUrl" :src="task.assignee.avatarUrl" :alt="task.assignee.name" />
-          <UiAvatarFallback class="text-[10px] text-text-secondary">{{ getInitials(task.assignee.name) }}</UiAvatarFallback>
+          <UiAvatarFallback class="text-[10px] text-secondary-foreground">{{ getInitials(task.assignee.name) }}</UiAvatarFallback>
         </UiAvatar>
         <div
           v-else
-          class="flex size-7 items-center justify-center rounded-full border border-dashed border-border-strong text-text-muted"
+          class="flex size-7 items-center justify-center rounded-full border border-dashed border-ring text-muted-foreground"
         >
           <UserRound class="size-3.5" />
         </div>

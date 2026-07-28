@@ -10,13 +10,13 @@
         <div class="space-y-2">
           <UiLabel for="task-title">عنوان</UiLabel>
           <UiInput id="task-title" v-model="title" :aria-invalid="Boolean(errors.title)" autofocus />
-          <p v-if="errors.title" class="text-sm text-danger">{{ errors.title }}</p>
+          <p v-if="errors.title" class="text-sm text-destructive">{{ errors.title }}</p>
         </div>
 
         <div class="space-y-2">
           <UiLabel for="task-description">توضیحات</UiLabel>
           <UiTextarea id="task-description" v-model="description" rows="4" :aria-invalid="Boolean(errors.description)" />
-          <p v-if="errors.description" class="text-sm text-danger">{{ errors.description }}</p>
+          <p v-if="errors.description" class="text-sm text-destructive">{{ errors.description }}</p>
         </div>
 
         <div class="grid gap-4 sm:grid-cols-2">
@@ -32,7 +32,7 @@
                 <UiSelectItem value="DONE">انجام شده</UiSelectItem>
               </UiSelectContent>
             </UiSelect>
-            <p v-if="errors.status" class="text-sm text-danger">{{ errors.status }}</p>
+            <p v-if="errors.status" class="text-sm text-destructive">{{ errors.status }}</p>
           </div>
 
           <div class="space-y-2">
@@ -48,17 +48,17 @@
                 </UiSelectItem>
               </UiSelectContent>
             </UiSelect>
-            <p v-if="errors.assigneeId" class="text-sm text-danger">{{ errors.assigneeId }}</p>
+            <p v-if="errors.assigneeId" class="text-sm text-destructive">{{ errors.assigneeId }}</p>
           </div>
         </div>
 
         <div class="space-y-2">
           <UiLabel for="task-due-date">ددلاین</UiLabel>
           <UiInput id="task-due-date" v-model="dueDate" type="date" :aria-invalid="Boolean(errors.dueDate)" />
-          <p v-if="errors.dueDate" class="text-sm text-danger">{{ errors.dueDate }}</p>
+          <p v-if="errors.dueDate" class="text-sm text-destructive">{{ errors.dueDate }}</p>
         </div>
 
-        <p v-if="formError" class="rounded-md border border-danger/30 p-3 text-sm text-danger">{{ formError }}</p>
+        <p v-if="formError" class="rounded-md border border-destructive/30 p-3 text-sm text-destructive">{{ formError }}</p>
 
         <UiDialogFooter class="border-t border-border pt-4 sm:justify-between">
           <UiButton type="button" variant="destructive" :disabled="isBusy" @click="removeTask">

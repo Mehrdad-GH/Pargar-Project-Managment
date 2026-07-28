@@ -1,11 +1,11 @@
 <template>
-  <section class="flex min-h-[28rem] min-w-72 flex-1 flex-col rounded-xl border border-border bg-surface/60 p-3">
+  <section class="flex min-h-[28rem] min-w-72 flex-1 flex-col rounded-xl border border-border bg-card/60 p-3">
     <header class="mb-3 flex items-center justify-between gap-3 px-1">
       <div class="flex items-center gap-2">
         <span class="size-2 rounded-full" :class="accentClass" />
-        <h3 class="text-sm font-semibold text-text-primary">{{ title }}</h3>
+        <h3 class="text-sm font-semibold text-foreground">{{ title }}</h3>
       </div>
-      <span class="latin-numerals rounded-full border border-border bg-surface-hover px-2 py-0.5 text-xs text-text-secondary">
+      <span class="latin-numerals rounded-full border border-border bg-muted px-2 py-0.5 text-xs text-secondary-foreground">
         {{ modelValue.length }}
       </span>
     </header>
@@ -30,7 +30,7 @@
 
       <div
         v-if="modelValue.length === 0"
-        class="pointer-events-none flex min-h-28 items-center justify-center rounded-lg border border-dashed border-border px-4 text-center text-xs text-text-muted"
+        class="pointer-events-none flex min-h-28 items-center justify-center rounded-lg border border-dashed border-border px-4 text-center text-xs text-muted-foreground"
       >
         تسکی در این ستون نیست
       </div>

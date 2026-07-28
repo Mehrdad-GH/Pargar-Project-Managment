@@ -1,5 +1,5 @@
 <template>
-  <div class="flex min-h-screen bg-bg">
+  <div class="flex min-h-screen bg-background">
     <AppSidebar />
     <div class="flex min-w-0 flex-1 flex-col">
       <AppTopbar />

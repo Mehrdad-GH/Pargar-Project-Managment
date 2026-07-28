@@ -9,9 +9,9 @@
         <div class="space-y-2">
           <UiLabel for="new-task-title">عنوان</UiLabel>
           <UiInput id="new-task-title" v-model="title" autofocus :aria-invalid="Boolean(errors.title)" />
-          <p v-if="errors.title" class="text-sm text-danger">{{ errors.title }}</p>
+          <p v-if="errors.title" class="text-sm text-destructive">{{ errors.title }}</p>
         </div>
-        <p v-if="formError" class="text-sm text-danger">{{ formError }}</p>
+        <p v-if="formError" class="text-sm text-destructive">{{ formError }}</p>
         <UiDialogFooter>
           <UiButton type="button" variant="outline" :disabled="createTask.isPending.value" @click="emit('update:open', false)">انصراف</UiButton>
           <UiButton type="submit" :disabled="createTask.isPending.value">

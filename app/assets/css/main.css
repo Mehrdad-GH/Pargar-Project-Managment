@@ -1,6 +1,9 @@
 @import "tailwindcss";
 
-/* Tailwind utilities are aliases only; .dark below is the single source of color values. */
+/* Dark-only app: the dark: variant follows the .dark class (always set on <html>), never the OS media query. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Tailwind color utilities derive from the shadcn HSL tokens; the .dark block below is the single source of truth for every color value. */
 @theme inline {
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
@@ -23,19 +26,9 @@
   --color-ring: hsl(var(--ring));
   --color-success: hsl(var(--success));
   --color-warning: hsl(var(--warning));
-
-  /* Backward-compatible aliases used by existing application components. */
-  --color-bg: hsl(var(--background));
-  --color-surface: hsl(var(--card));
-  --color-surface-hover: hsl(var(--muted));
-  --color-border-strong: hsl(var(--ring));
-  --color-primary-hover: hsl(var(--ring));
-  --color-text-primary: hsl(var(--foreground));
-  --color-text-secondary: hsl(var(--secondary-foreground));
-  --color-text-muted: hsl(var(--muted-foreground));
-  --color-danger: hsl(var(--destructive));
 }
 
+/* Single source of truth for all color values (dark-only app; .dark is always set on <html>). */
 .dark {
   --background: 226 45% 8%;
   --foreground: 230 40% 96%;

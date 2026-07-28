@@ -15,14 +15,14 @@ const props = defineProps<{ breakdown: Record<TaskStatus, number> }>()
 const VueApexCharts = defineAsyncComponent(() => import('vue3-apexcharts'))
 const series = computed(() => [props.breakdown.TODO, props.breakdown.IN_PROGRESS, props.breakdown.DONE])
 const chartOptions: ApexOptions = {
-  chart: { background: 'transparent', foreColor: 'var(--color-text-secondary)', toolbar: { show: false } },
-  colors: ['var(--color-warning)', 'var(--color-primary)', 'var(--color-success)'],
+  chart: { background: 'transparent', foreColor: 'hsl(var(--secondary-foreground))', toolbar: { show: false } },
+  colors: ['hsl(var(--warning))', 'hsl(var(--primary))', 'hsl(var(--success))'],
   labels: ['در انتظار', 'در حال انجام', 'انجام شده'],
-  legend: { position: 'bottom', labels: { colors: 'var(--color-text-secondary)' } },
+  legend: { position: 'bottom', labels: { colors: 'hsl(var(--secondary-foreground))' } },
   dataLabels: { enabled: true },
-  stroke: { colors: ['var(--color-surface)'], width: 2 },
+  stroke: { colors: ['hsl(var(--card))'], width: 2 },
   theme: { mode: 'dark' },
   tooltip: { theme: 'dark' },
-  noData: { text: 'داده‌ای برای نمایش نیست', style: { color: 'var(--color-text-muted)' } },
+  noData: { text: 'داده‌ای برای نمایش نیست', style: { color: 'hsl(var(--muted-foreground))' } },
 }
 </script>

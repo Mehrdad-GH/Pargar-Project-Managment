@@ -16,9 +16,9 @@
               v-model="email" 
               type="email" 
               placeholder="email@example.com"
-              :class="{ 'border-danger': errors.email }"
+              :class="{ 'border-destructive': errors.email }"
             />
-            <p v-if="errors.email" class="text-sm text-danger mt-1">{{ errors.email }}</p>
+            <p v-if="errors.email" class="text-sm text-destructive mt-1">{{ errors.email }}</p>
           </div>
           
           <div>
@@ -28,17 +28,17 @@
               v-model="password" 
               type="password" 
               placeholder="••••••••"
-              :class="{ 'border-danger': errors.password }"
+              :class="{ 'border-destructive': errors.password }"
             />
-            <p v-if="errors.password" class="text-sm text-danger mt-1">{{ errors.password }}</p>
+            <p v-if="errors.password" class="text-sm text-destructive mt-1">{{ errors.password }}</p>
           </div>
           
-          <p v-if="loginError" class="text-sm text-danger text-center">{{ loginError }}</p>
+          <p v-if="loginError" class="text-sm text-destructive text-center">{{ loginError }}</p>
           
           <UiButton type="submit" class="w-full" :disabled="loading">
             {{ loading ? 'در حال ورود...' : 'ورود' }}
           </UiButton>
-          <p class="text-center text-sm text-text-secondary">
+          <p class="text-center text-sm text-secondary-foreground">
             حساب نداری؟ <NuxtLink to="/register" class="font-medium text-primary hover:underline">ثبت‌نام کن</NuxtLink>
           </p>
         </form>

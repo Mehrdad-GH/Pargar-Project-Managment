@@ -1,7 +1,7 @@
 <template>
-  <aside class="flex w-64 shrink-0 flex-col border-e border-border bg-surface">
+  <aside class="flex w-64 shrink-0 flex-col border-e border-border bg-card">
     <div class="flex h-14 items-center px-4">
-      <NuxtLink to="/" class="text-lg font-semibold text-text-primary">
+      <NuxtLink to="/" class="text-lg font-semibold text-foreground">
         پرگار
       </NuxtLink>
     </div>
@@ -30,19 +30,19 @@
         <UiDropdownMenuTrigger as-child>
           <button
             type="button"
-            class="flex w-full items-center gap-3 rounded-lg p-2 text-start transition-fast hover:bg-surface-hover"
+            class="flex w-full items-center gap-3 rounded-lg p-2 text-start transition-fast hover:bg-muted"
           >
             <UiAvatar class="size-9">
               <UiAvatarImage v-if="user?.avatarUrl" :src="user.avatarUrl" :alt="user.name" />
-              <UiAvatarFallback class="bg-surface-hover text-text-secondary text-xs">
+              <UiAvatarFallback class="bg-muted text-secondary-foreground text-xs">
                 {{ userInitials }}
               </UiAvatarFallback>
             </UiAvatar>
             <div class="min-w-0 flex-1">
-              <p class="truncate text-sm font-medium text-text-primary">
+              <p class="truncate text-sm font-medium text-foreground">
                 {{ user?.name ?? 'کاربر' }}
               </p>
-              <p class="truncate text-xs text-text-muted">
+              <p class="truncate text-xs text-muted-foreground">
                 {{ user?.email }}
               </p>
             </div>
@@ -52,7 +52,7 @@
           <UiDropdownMenuLabel class="font-normal">
             <div class="flex flex-col gap-1">
               <p class="text-sm font-medium">{{ user?.name }}</p>
-              <p class="text-xs text-text-muted">{{ user?.email }}</p>
+              <p class="text-xs text-muted-foreground">{{ user?.email }}</p>
             </div>
           </UiDropdownMenuLabel>
           <UiDropdownMenuSeparator />
@@ -66,7 +66,7 @@
       <UiButton
         variant="ghost"
         size="sm"
-        class="w-full justify-start gap-2 text-text-secondary"
+        class="w-full justify-start gap-2 text-secondary-foreground"
         :disabled="loggingOut"
         @click="handleLogout"
       >
