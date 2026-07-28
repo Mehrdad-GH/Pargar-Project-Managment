@@ -15,8 +15,8 @@
         :to="item.to"
         class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-fast"
         :class="isActive(item)
-          ? 'bg-primary text-white'
-          : 'text-text-secondary hover:bg-surface-hover hover:text-text-primary'"
+          ? 'bg-primary text-primary-foreground'
+          : 'text-muted-foreground hover:bg-muted hover:text-foreground'"
       >
         <component :is="item.icon" class="size-4 shrink-0" />
         <span>{{ item.label }}</span>

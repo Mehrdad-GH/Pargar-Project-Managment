@@ -31,22 +31,7 @@
         </UiCard>
       </div>
 
-      <div class="grid grid-cols-1 gap-4 xl:grid-cols-2">
-        <UiCard>
-          <UiCardHeader><UiCardTitle class="text-text-primary">وضعیت تسک‌های شما</UiCardTitle></UiCardHeader>
-          <UiCardContent>
-            <UiSkeleton v-if="isLoading" class="h-72 w-full" />
-            <DashboardDonutChart v-else :breakdown="data?.taskStatusBreakdown ?? emptyStatusBreakdown" />
-          </UiCardContent>
-        </UiCard>
-        <UiCard>
-          <UiCardHeader><UiCardTitle class="text-text-primary">روند تکمیل در ۷ روز اخیر</UiCardTitle></UiCardHeader>
-          <UiCardContent>
-            <UiSkeleton v-if="isLoading" class="h-72 w-full" />
-            <DashboardLineChart v-else :trend="data?.completionTrend ?? []" />
-          </UiCardContent>
-        </UiCard>
-      </div>
+  
 
       <UiCard>
         <UiCardHeader>
